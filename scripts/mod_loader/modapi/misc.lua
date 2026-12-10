@@ -68,7 +68,7 @@ function modApi:isSecretSquadAvailable()
 end
 
 function modApi:isSecretSquadUnlocked()
-	return Profile and Profile.squads[11] or false
+	return Profile and Profile.squads and Profile.squads[11] or false
 end
 
 local secretPilots = {
@@ -85,7 +85,7 @@ function modApi:isSecretPilotsUnlocked(profile)
 	end
 
 	for i, v in ipairs(secretPilots) do
-		if list_contains(Profile.pilots, v) then
+		if list_contains(profile.pilots, v) then
 			return true
 		end
 	end

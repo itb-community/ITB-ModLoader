@@ -662,7 +662,7 @@ local function destroySquadSelectionMedalUi()
 end
 
 local function draw_if_squad_unlocked(self, screen)
-	self.visible = Profile.squads[self.squadIndex]
+	self.visible = Profile and Profile.squads and Profile.squads[self.squadIndex]
 
 	if self.visible then
 		if Boxes.hangar_select_big.x == sdlext.CurrentWindowRect.x and Boxes.hangar_select_big.y == sdlext.CurrentWindowRect.y - 25 then
