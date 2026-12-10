@@ -1,6 +1,7 @@
 local dialogStack = {}
 local function popDialog()
-	local ui = table.remove(dialogStack, #dialogStack)
+	if #dialogStack == 0 then return end
+	local ui = table.remove(dialogStack)
 	local root = ui.root
 
 	if ui.onDialogExit then
