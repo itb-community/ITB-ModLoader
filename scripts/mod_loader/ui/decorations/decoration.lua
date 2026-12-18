@@ -56,8 +56,8 @@ function deco.reloadFonts()
 	deco.fonts.labelfont = sdlext.font("fonts/JustinFont11Bold.ttf", 12)
 	deco.fonts.tooltipTitle = sdlext.font("fonts/NunitoSans_Bold.ttf", 14)
 	deco.fonts.tooltipTitleLarge = sdlext.font("fonts/NunitoSans_Bold.ttf", 16)
-	deco.fonts.tooltipText = sdlext.font("fonts/NunitoSans_Regular.ttf", 12)
-	deco.fonts.tooltipTextLarge = sdlext.font("fonts/NunitoSans_Regular.ttf", 14)
+	deco.fonts.tooltipText = sdlext.font("resources/mods/fonts/NunitoSans_FalseBold.ttf", 11)
+	deco.fonts.tooltipTextLarge = sdlext.font("resources/mods/fonts/NunitoSans_FalseBold.ttf", 14)
 
 	deco.uifont = {
 		default = {
@@ -73,7 +73,7 @@ function deco.reloadFonts()
 			set = deco.textset(deco.colors.white, nil, nil, true)
 		},
 		tooltipTitleLarge = {
-			font = deco.fonts.tooltipTextLarge,
+			font = deco.fonts.tooltipTitleLarge,
 			set = deco.textset(deco.colors.white, nil, nil, true)
 		},
 		tooltipText = {
