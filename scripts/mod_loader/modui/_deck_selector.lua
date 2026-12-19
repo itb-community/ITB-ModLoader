@@ -555,7 +555,7 @@ end
 --]]
 function deck_selector:createUi(titleKey, cfg)
 	deck_selector.cfg = cfg
-	FONT = sdlext.font("fonts/NunitoSans_Regular.ttf", 10)
+	FONT = sdlext.font("resources/mods/fonts/NunitoSans_FalseBold.ttf", 11)
   PILOT_LOCK = sdlext.getSurface({ path = "img/main_menus/lock.png" })
 
 
