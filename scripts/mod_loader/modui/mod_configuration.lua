@@ -397,12 +397,29 @@ local function buildModEntry(mod, parentModEntry)
 			end
 			
 			if self.checked then
+				local missingDependencies = {}
 				for id, version in pairs(mod.dependencies) do
 					local dependencyEntry = entriesByModId[id]
-					if not dependencyEntry.checked then
+					if not dependencyEntry then
+						self.checked = false
+						missingDependencies[#missingDependencies + 1] = id
+					elseif not dependencyEntry.checked then
 						dependencyEntry.checked = true
 						dependencyEntry:onclicked(button)
 					end
+				end
+
+				if #missingDependencies > 0 then
+					table.sort(missingDependencies)
+					local suffix = #missingDependencies > 1 and "ies" or "y"
+					local article = #missingDependencies > 1 and "them" or "it"
+					sdlext.showButtonDialog(
+						"Missing Dependenc"..suffix,
+						"This mod is missing dependenc"..suffix..":" .. "\n" .. table.concat(missingDependencies, "\n").."\nYou need to download "..article.." before you can enable this mod.",
+						nil,
+						{ GetText("Button_Ok") },
+						{ "" }
+					)
 				end
 			end
 		end
